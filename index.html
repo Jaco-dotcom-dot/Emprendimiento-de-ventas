@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroSales Pro - Sistema de Ventas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <aside class="w-64 bg-slate-900 text-white flex flex-col justify-between hidden md:flex">
+            <div>
+                <div class="h-16 flex items-center justify-center border-b border-slate-800 px-4">
+                    <i data-lucide="zap" class="text-blue-500 mr-2"></i>
+                    <h1 class="text-xl font-bold tracking-wide">Electro<span class="text-blue-500">Sales</span></h1>
+                </div>
+
+                <nav class="mt-6 px-4 space-y-1">
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 bg-blue-600 text-white rounded-lg font-medium transition">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-lg font-medium transition">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        <span>Punto de Venta (POS)</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-lg font-medium transition">
+                        <i data-lucide="tv" class="w-5 h-5"></i>
+                        <span>Inventario</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-lg font-medium transition">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                        <span>Clientes</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-lg font-medium transition">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                        <span>Reportes</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-lg font-medium transition">
+                        <i data-lucide="truck" class="w-5 h-5"></i>
+                        <span>Envíos</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-slate-800">
+                <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-lg font-medium transition">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span>Configuración</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-y-auto">
+
+            <header class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-6 sticky top-0 z-10">
+                <div class="relative w-96">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" placeholder="Buscar por código, marca o producto (ej. Refrigeradora)..." 
+                           class="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button class="relative p-2 text-gray-500 hover:bg-gray-100 rounded-full">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                    
+                    <div class="h-8 w-px bg-gray-200"></div>
+
+                    <div class="flex items-center gap-3 cursor-pointer">
+                        <div class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">
+                            AD
+                        </div>
+                        <div class="hidden sm:block">
+                            <p class="text-sm font-semibold leading-none">Admin General</p>
+                            <p class="text-xs text-gray-500 mt-1">Sucursal Central</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="p-6 space-y-6">
+
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">Panel de Control</h2>
+                        <p class="text-sm text-gray-500">Resumen operativo del sistema de electrodomésticos.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button class="flex items-center gap-2 bg-white border border-gray-300 px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
+                            <i data-lucide="download" class="w-4 h-4"></i> Exportar
+                        </button>
+                        <button class="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition shadow-sm">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i> Nueva Venta
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                    
+                    <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Ventas del Día</p>
+                            <h3 class="text-2xl font-bold text-gray-900 mt-1">$12,450.00</h3>
+                            <span class="text-xs text-emerald-600 font-medium inline-flex items-center mt-1">
+                                <i data-lucide="trending-up" class="w-3 h-3 mr-1"></i> +14% vs ayer
+                            </span>
+                        </div>
+                        <div class="p-3 bg-blue-50 text-blue-600 rounded-lg">
+                            <i data-lucide="dollar-sign" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Equipos Vendidos</p>
+                            <h3 class="text-2xl font-bold text-gray-900 mt-1">38 uds.</h3>
+                            <span class="text-xs text-emerald-600 font-medium inline-flex items-center mt-1">
+                                <i data-lucide="trending-up" class="w-3 h-3 mr-1"></i> +8% este mes
+                            </span>
+                        </div>
+                        <div class="p-3 bg-indigo-50 text-indigo-600 rounded-lg">
+                            <i data-lucide="package-check" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Stock Crítico</p>
+                            <h3 class="text-2xl font-bold text-gray-900 mt-1">5 Prod.</h3>
+                            <span class="text-xs text-amber-600 font-medium inline-flex items-center mt-1">
+                                Reordenar pronto
+                            </span>
+                        </div>
+                        <div class="p-3 bg-amber-50 text-amber-600 rounded-lg">
+                            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Garantías Activas</p>
+                            <h3 class="text-2xl font-bold text-gray-900 mt-1">142</h3>
+                            <span class="text-xs text-gray-500 font-medium inline-flex items-center mt-1">
+                                Cobertura vigente
+                            </span>
+                        </div>
+                        <div class="p-3 bg-emerald-50 text-emerald-600 rounded-lg">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-bold text-gray-900">Electrodomésticos Más Solicitados</h3>
+                        <a href="#" class="text-sm text-blue-600 hover:underline font-medium">Ver catálogo completo →</a>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        
+                        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition bg-gray-50/50">
+                            <div class="h-32 bg-gray-200 rounded-md mb-3 flex items-center justify-center text-gray-400">
+                                <i data-lucide="refrigerator" class="w-12 h-12"></i>
+                            </div>
+                            <span class="text-xs font-semibold px-2 py-1 bg-green-100 text-green-700 rounded-full">Stock: 12</span>
+                            <h4 class="font-bold text-gray-800 mt-2">Refrigeradora No Frost 400L</h4>
+                            <p class="text-xs text-gray-500">Marca: Samsung | Cód: REF-9021</p>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-lg font-extrabold text-gray-900">$899.00</span>
+                                <button class="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"><i data-lucide="plus" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition bg-gray-50/50">
+                            <div class="h-32 bg-gray-200 rounded-md mb-3 flex items-center justify-center text-gray-400">
+                                <i data-lucide="washing-machine" class="w-12 h-12"></i>
+                            </div>
+                            <span class="text-xs font-semibold px-2 py-1 bg-green-100 text-green-700 rounded-full">Stock: 8</span>
+                            <h4 class="font-bold text-gray-800 mt-2">Lavadora Carga Frontal 18kg</h4>
+                            <p class="text-xs text-gray-500">Marca: LG | Cód: LAV-4410</p>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-lg font-extrabold text-gray-900">$649.00</span>
+                                <button class="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"><i data-lucide="plus" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition bg-gray-50/50">
+                            <div class="h-32 bg-gray-200 rounded-md mb-3 flex items-center justify-center text-gray-400">
+                                <i data-lucide="tv" class="w-12 h-12"></i>
+                            </div>
+                            <span class="text-xs font-semibold px-2 py-1 bg-amber-100 text-amber-700 rounded-full">Stock: 2 (Bajo)</span>
+                            <h4 class="font-bold text-gray-800 mt-2">Smart TV OLED 65" 4K</h4>
+                            <p class="text-xs text-gray-500">Marca: Sony | Cód: TV-6500</p>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-lg font-extrabold text-gray-900">$1,299.00</span>
+                                <button class="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"><i data-lucide="plus" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition bg-gray-50/50">
+                            <div class="h-32 bg-gray-200 rounded-md mb-3 flex items-center justify-center text-gray-400">
+                                <i data-lucide="microwave" class="w-12 h-12"></i>
+                            </div>
+                            <span class="text-xs font-semibold px-2 py-1 bg-green-100 text-green-700 rounded-full">Stock: 25</span>
+                            <h4 class="font-bold text-gray-800 mt-2">Microondas Grill 30L</h4>
+                            <p class="text-xs text-gray-500">Marca: Panasonic | Cód: MIC-1120</p>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-lg font-extrabold text-gray-900">$149.00</span>
+                                <button class="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"><i data-lucide="plus" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                    <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-gray-900">Últimas Transacciones</h3>
+                        <button class="text-sm text-blue-600 hover:underline font-medium">Ver historial completo</button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-gray-50 border-b border-gray-200 text-gray-500 uppercase text-xs">
+                                <tr>
+                                    <th class="px-6 py-3 font-semibold">ID Factura</th>
+                                    <th class="px-6 py-3 font-semibold">Cliente</th>
+                                    <th class="px-6 py-3 font-semibold">Producto(s)</th>
+                                    <th class="px-6 py-3 font-semibold">Monto Total</th>
+                                    <th class="px-6 py-3 font-semibold">Garantía</th>
+                                    <th class="px-6 py-3 font-semibold">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-blue-600">#INV-8841</td>
+                                    <td class="px-6 py-4 font-medium text-gray-900">Carlos Mendoza</td>
+                                    <td class="px-6 py-4 text-gray-600">Refrigeradora Samsung 400L</td>
+                                    <td class="px-6 py-4 font-bold text-gray-900">$899.00</td>
+                                    <td class="px-6 py-4 text-gray-500">24 meses</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800">Entregado</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-blue-600">#INV-8840</td>
+                                    <td class="px-6 py-4 font-medium text-gray-900">Ana Lucía Gómez</td>
+                                    <td class="px-6 py-4 text-gray-600">Smart TV OLED 65" + Soporte</td>
+                                    <td class="px-6 py-4 font-bold text-gray-900">$1,349.00</td>
+                                    <td class="px-6 py-4 text-gray-500">12 meses</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">En Despacho</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-blue-600">#INV-8839</td>
+                                    <td class="px-6 py-4 font-medium text-gray-900">Roberto Fernández</td>
+                                    <td class="px-6 py-4 text-gray-600">Microondas Grill 30L</td>
+                                    <td class="px-6 py-4 font-bold text-gray-900">$149.00</td>
+                                    <td class="px-6 py-4 text-gray-500">12 meses</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800">Entregado</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
